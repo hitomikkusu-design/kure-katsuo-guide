@@ -548,9 +548,44 @@ function button(label, route, variant = 'primary') {
   return `<button class="button button--${variant}" data-route="${route}" type="button">${label}</button>`;
 }
 
-function sectionTitle(eyebrow, title, description) {
+// ===== マスコット（大正町子さん & メジカのシンコ君） =====
+const MASCOT_ALT = {
+  machiko: '大正町子さん',
+  shinko: 'メジカのシンコ君',
+  'machiko-badge': '大正町子さん',
+  'shinko-badge': 'メジカのシンコ君',
+};
+function mascot(name, cls = '', withAlt = false) {
+  const alt = withAlt
+    ? ` alt="${MASCOT_ALT[name] || ''}"`
+    : ' alt="" aria-hidden="true"';
+  return `<img class="mascot ${cls}" src="mascots/${name}.png"${alt} loading="lazy" decoding="async" draggable="false" />`;
+}
+function heroMascot(name, variant = '') {
+  return `<img class="mascot hero__mascot ${variant}" src="mascots/${name}.png" alt="" aria-hidden="true" loading="lazy" decoding="async" draggable="false" />`;
+}
+function heroBadge(name) {
+  return `<img class="mascot hero__badge" src="mascots/${name}.png" alt="" aria-hidden="true" loading="lazy" decoding="async" draggable="false" />`;
+}
+function mascotFooter() {
   return `
-    <div class="section-title">
+    <div class="mascot-footer">
+      <div class="mascot-footer__pair">
+        <img class="mascot mf-girl" src="mascots/machiko.png" alt="大正町子さん" loading="lazy" decoding="async" draggable="false" />
+        <img class="mascot mf-fish" src="mascots/shinko.png" alt="メジカのシンコ君" loading="lazy" decoding="async" draggable="false" />
+      </div>
+      <p class="mascot-footer__caption">大正町子さん と メジカのシンコ君 がご案内しました 🐟</p>
+    </div>
+  `;
+}
+
+function sectionTitle(eyebrow, title, description, badge = '') {
+  const badgeImg = badge
+    ? `<img class="mascot section-title__mascot" src="mascots/${badge}.png" alt="" aria-hidden="true" loading="lazy" decoding="async" draggable="false" />`
+    : '';
+  return `
+    <div class="section-title${badge ? ' section-title--mascot' : ''}">
+      ${badgeImg}
       <p class="section-title__eyebrow">${eyebrow}</p>
       <h2>${title}</h2>
       <p>${description}</p>
@@ -763,6 +798,7 @@ function surveyPage() {
   return `
     <div class="stack">
       <section class="survey-hero">
+        ${heroBadge('shinko-badge')}
         <p class="hero__eyebrow">KURE VOICE QUEST</p>
         <h2>久礼のこと、教えてや！</h2>
         <p>タップするだけで約1分！答えたら「旅メモカード」ができるき、ぜひやってみてや。</p>
@@ -1211,6 +1247,7 @@ function rentalPage() {
   return `
     <div class="stack">
       <section class="hero">
+        ${heroBadge('machiko-badge')}
         <p class="hero__eyebrow">WHEELCHAIR RENTAL</p>
         <h2>車いす貸し出し予約</h2>
         <p>お名前・電話番号・ご住所と利用時間を入力してください。返却予定の時間になると、このスマホがアラームでお知らせします。</p>
@@ -1646,11 +1683,12 @@ function reservePage() {
 
   return `
     <div class="stack">
-      <section class="hero">
+      <section class="hero hero--with-mascot">
         <p class="hero__eyebrow">2階研修室</p>
         <h2>${ROOM_NAME}の予約</h2>
         <p>日付と時間を選ぶと空き状況を確認して予約できます。料金は利用者区分と時間で自動計算、お支払いは<strong>銀行振込（前払い）</strong>です。</p>
         <p class="reserve-deadline">⏰ 受付 ${RESERVE_OPEN_HOUR}:00〜${RESERVE_CLOSE_HOUR}:00／当日予約は不可（要連絡）</p>
+        ${heroMascot('machiko', 'hero__mascot--point')}
       </section>
 
       <section class="reserve-availability" aria-labelledby="availability-title">
@@ -1804,6 +1842,7 @@ function reserveSuccessCard(reservation) {
 
   return `
     <div class="reserve-result reserve-result--ok">
+      ${mascot('shinko', 'mascot-cheer')}
       <p class="reserve-result__eyebrow">✅ ご予約を受け付けました（仮予約）</p>
       <h3>${escapeHtml(reservation.date)}　${escapeHtml(reservation.startTime)}〜${escapeHtml(reservation.endTime)}</h3>
       <p>${escapeHtml(ROOM_NAME)}／${escapeHtml(who)}</p>
@@ -2152,6 +2191,7 @@ function confirmPage() {
   return `
     <div class="stack">
       <section class="hero">
+        ${heroBadge('shinko-badge')}
         <p class="hero__eyebrow">RESERVATION LOOKUP</p>
         <h2>予約の確認・取消</h2>
         <p>予約時に入力した電話番号を入れると、ご自分の予約（2階研修室・車いす）を確認できます。取り消しもここからできます。</p>
@@ -2285,7 +2325,7 @@ function setupConfirmInteractions() {
 function homePage() {
   return `
     <div class="stack">
-      <section class="hero">
+      <section class="hero hero--with-mascot">
         <p class="hero__eyebrow">スマホ専用PWA</p>
         <h2>待っている時間も、久礼を楽しむ時間に。</h2>
         <p>カツオを待つあいだに、久礼のこと、大正町市場のこと、海のまちの防災のことを少しだけ知ってみませんか。</p>
@@ -2294,6 +2334,7 @@ function homePage() {
           ${button('豆知識を読む', 'katsuo', 'ghost')}
           ${button('旅の声を投稿する', 'survey', 'secondary')}
         </div>
+        ${heroMascot('machiko', 'hero__mascot--point')}
       </section>
 
       <button class="survey-game-banner" data-route="survey" type="button">
@@ -2343,6 +2384,7 @@ function homePage() {
       ${appQrCard('home')}
       ${substackLinkCard('home')}
       ${infoCard('オフラインでも開ける準備', '一度読み込むと、基本情報は通信が不安定な場所でも見返しやすいPWAとして動作します。', 'sun')}
+      ${mascotFooter()}
     </div>
   `;
 }
@@ -2350,7 +2392,7 @@ function homePage() {
 function waitPage() {
   return `
     <div class="stack">
-      ${sectionTitle('WAIT GUIDE', '待ち時間ガイド', '5分から30分以上まで、待ち時間に合わせておすすめの過ごし方を選べます。')}
+      ${sectionTitle('WAIT GUIDE', '待ち時間ガイド', '5分から30分以上まで、待ち時間に合わせておすすめの過ごし方を選べます。', 'machiko-badge')}
       <div class="wait-grid">${waitGuides.map(waitCard).join('')}</div>
       ${audioGuideCard('wait')}
       ${infoCard('迷ったら10分コース', 'まずは市場紹介を読んでから、気になったらカツオ豆知識へ。食事の前後どちらでも楽しめます。')}
@@ -2358,10 +2400,10 @@ function waitPage() {
   `;
 }
 
-function articlePage(route, eyebrow, title, description, articles, extra) {
+function articlePage(route, eyebrow, title, description, articles, extra, badge = '') {
   return `
     <div class="stack">
-      ${sectionTitle(eyebrow, title, description)}
+      ${sectionTitle(eyebrow, title, description, badge)}
       <div class="article-list">${articles.map(guideCard).join('')}</div>
       ${audioGuideCard(route)}
       ${extra}
@@ -2384,6 +2426,7 @@ function pageFor(route) {
       '食べる前に1分で読める、カツオと久礼の小さな話です。',
       katsuoFacts,
       infoCard('食べる時の楽しみ方', '香り、食感、薬味、季節感に注目すると、同じ一皿でもより豊かに味わえます。', 'sun'),
+      'shinko-badge',
     );
   }
   if (route === 'market') {
@@ -2394,6 +2437,7 @@ function pageFor(route) {
       'カツオを待つ間に、市場の雰囲気や楽しみ方を軽く予習できます。',
       marketGuides,
       infoCard('待ち時間のおすすめ', '席を離れる場合は、呼び出し方法や戻る目安をお店で確認してから散策しましょう。'),
+      'machiko-badge',
     );
   }
   if (route === 'tower') {
@@ -2444,6 +2488,7 @@ function pageFor(route) {
       '海のまちを楽しむために、観光中にも知っておきたい防災の視点をまとめました。',
       towerGuides,
       evacuationCard + infoCard('災害時のお願い', '地震を感じたら海の様子を見に行かず、現地表示・防災無線・自治体の公式案内に従ってください。', 'safety'),
+      'shinko-badge',
     );
   }
   return homePage();
@@ -2458,6 +2503,7 @@ function appHeader(route) {
         <h1>カツオ待ち時間ガイド</h1>
         <span>${routeMeta[route].subtitle}</span>
       </div>
+      ${mascot('shinko', 'app-header__mascot')}
     </header>
   `;
 }

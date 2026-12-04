@@ -1,11 +1,12 @@
-const CACHE_NAME = 'kure-katsuo-guide-v17';
+const CACHE_NAME = 'kure-katsuo-guide-v18';
 // v13: アプリ本体をネットワーク優先に変更（古いキャッシュで壊れて見える問題の対策）。
 // v14: ホーム画面追加用にPNGアイコン（apple-touch-icon等）を追加。
 // v15: アイコンを大正町市場の看板写真に差し替え。
 // v16: 画像等オフラインフォールバックの不具合を修正（失敗時にHTMLを誤って返していた）。
 // v17: fetch()にcache:'no-store'を明示し、ブラウザのHTTPキャッシュ経由で
 //      古い応答が返り続ける問題に対処。
-const APP_SHELL = ['./', 'index.html', 'tower-warrior.html', 'src/main.js', 'src/styles/global.css', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'qr-kure-katsuo-guide.svg'];
+// v18: マスコット画像（大正町子さん・メジカのシンコ君）を追加。
+const APP_SHELL = ['./', 'index.html', 'tower-warrior.html', 'src/main.js', 'src/styles/global.css', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'qr-kure-katsuo-guide.svg', 'mascots/machiko.png', 'mascots/shinko.png', 'mascots/machiko-badge.png', 'mascots/shinko-badge.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)));

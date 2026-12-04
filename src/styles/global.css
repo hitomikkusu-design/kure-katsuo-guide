@@ -1724,3 +1724,133 @@ button {
   color: var(--muted);
   font-size: 0.76rem;
 }
+
+/* ===================================================================
+   マスコット（大正町子さん & メジカのシンコ君）を各所に散りばめる
+   =================================================================== */
+.mascot {
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* ヘッダー右下からひょっこり（メジカのシンコ君） */
+.app-header {
+  position: relative;
+  overflow: hidden;
+}
+.app-header__mascot {
+  position: absolute;
+  right: 8px;
+  bottom: -4px;
+  width: 54px;
+  height: auto;
+  transform: rotate(-6deg);
+  filter: drop-shadow(0 4px 6px rgb(8 61 67 / 40%));
+}
+
+/* ヒーローに全身マスコット（指さしポーズの大正町子さん） */
+.hero,
+.survey-hero {
+  position: relative;
+}
+.hero--with-mascot {
+  padding-right: 112px;
+}
+.hero__mascot {
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  width: clamp(96px, 29vw, 120px);
+  height: auto;
+  filter: drop-shadow(0 8px 10px rgb(15 95 103 / 22%));
+}
+.hero__mascot--point {
+  right: -8px;
+}
+
+/* ヒーロー右上の丸バッジ（顔アイコン） */
+.hero__badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  transform: rotate(5deg);
+  filter: drop-shadow(0 4px 7px rgb(8 61 67 / 28%));
+}
+
+/* 見出し横の丸バッジ */
+.section-title {
+  position: relative;
+}
+.section-title--mascot {
+  padding-right: 60px;
+}
+.section-title__mascot {
+  position: absolute;
+  top: -2px;
+  right: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  transform: rotate(-5deg);
+  filter: drop-shadow(0 4px 6px rgb(15 95 103 / 20%));
+}
+
+/* 予約完了カードでお祝いするメジカのシンコ君 */
+.reserve-result {
+  position: relative;
+}
+.mascot-cheer {
+  justify-self: center;
+  width: clamp(80px, 24vw, 100px);
+  height: auto;
+  margin-bottom: -2px;
+  filter: drop-shadow(0 6px 8px rgb(47 143 106 / 28%));
+  animation: mascot-bob 2.4s ease-in-out infinite;
+}
+@keyframes mascot-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+/* ホーム下部：2人そろってご挨拶 */
+.mascot-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 2px;
+  padding: 4px 0 2px;
+  text-align: center;
+}
+.mascot-footer__pair {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+}
+.mascot-footer .mf-girl {
+  width: 78px;
+  height: auto;
+  filter: drop-shadow(0 6px 8px rgb(15 95 103 / 18%));
+}
+.mascot-footer .mf-fish {
+  width: 60px;
+  height: auto;
+  margin-bottom: 2px;
+  transform: scaleX(-1);
+  filter: drop-shadow(0 6px 8px rgb(15 95 103 / 18%));
+}
+.mascot-footer__caption {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.74rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascot-cheer {
+    animation: none;
+  }
+}

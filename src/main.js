@@ -1,3 +1,4 @@
+import { LANGS, getLang, setLang, t, trArticle } from './i18n.js';
 const navRoutes = ['home', 'wait', 'survey', 'katsuo', 'market', 'tower', 'rental'];
 const routes = [...navRoutes, 'reserve', 'confirm', 'beauty'];
 
@@ -598,8 +599,8 @@ function sectionTitle(eyebrow, title, description, badge = '') {
     <div class="section-title${badge ? ' section-title--mascot' : ''}">
       ${badgeImg}
       <p class="section-title__eyebrow">${eyebrow}</p>
-      <h2>${title}</h2>
-      <p>${description}</p>
+      <h2>${t(title)}</h2>
+      <p>${t(description)}</p>
     </div>
   `;
 }
@@ -619,7 +620,8 @@ function waitCard(option) {
   `;
 }
 
-function guideCard(article) {
+function guideCard(source) {
+  const article = trArticle(source);
   return `
     <article class="guide-card">
       <span class="badge">${article.badge}</span>
@@ -633,8 +635,8 @@ function guideCard(article) {
 function infoCard(title, body, tone = 'sea') {
   return `
     <section class="info-card info-card--${tone}">
-      <h3>${title}</h3>
-      <p>${body}</p>
+      <h3>${t(title)}</h3>
+      <p>${t(body)}</p>
     </section>
   `;
 }
@@ -2411,6 +2413,22 @@ function waitPage() {
   `;
 }
 
+function translationNote(ja) {
+  return getLang() === 'ja' ? '' : `<p class="translation-note">${t(ja)}</p>`;
+}
+
+function langSwitch() {
+  const current = getLang();
+  return `
+    <nav class="lang-switch" aria-label="Language / 言語">
+      ${LANGS.map(
+        (lang) =>
+          `<button type="button" data-lang="${lang.code}" lang="${lang.code === 'ja' ? 'ja' : lang.code}" ${current === lang.code ? 'aria-current="true"' : ''}>${lang.label}</button>`,
+      ).join('')}
+    </nav>
+  `;
+}
+
 function articlePage(route, eyebrow, title, description, articles, extra, badge = '') {
   return `
     <div class="stack">
@@ -2436,7 +2454,8 @@ function pageFor(route) {
       '久礼のカツオ豆知識',
       '食べる前に1分で読める、カツオと久礼の小さな話です。',
       katsuoFacts,
-      infoCard('食べる時の楽しみ方', '香り、食感、薬味、季節感に注目すると、同じ一皿でもより豊かに味わえます。', 'sun'),
+      infoCard('食べる時の楽しみ方', '香り、食感、薬味、季節感に注目すると、同じ一皿でもより豊かに味わえます。', 'sun') +
+        translationNote('※翻訳があるのは、お地蔵さんと市場の名前の由来の話です。その他の記事は日本語のみです。'),
       'shinko-badge',
     );
   }
@@ -2454,40 +2473,40 @@ function pageFor(route) {
   if (route === 'tower') {
     const evacuationCard = `
       <section class="evacuation-card">
-        <h3>🚨 久礼の避難場所（一例）</h3>
-        <p class="evacuation-card__note">地震を感じたらすぐ高台へ。下記はあくまで一例です。正確・最新の避難場所は、町の公式案内や現地表示で必ずご確認ください。</p>
+        <h3>${t('🚨 久礼の避難場所（一例）')}</h3>
+        <p class="evacuation-card__note">${t('地震を感じたらすぐ高台へ。下記はあくまで一例です。正確・最新の避難場所は、町の公式案内や現地表示で必ずご確認ください。')}</p>
         <ul class="evacuation-list">
           <li class="evacuation-item">
             <span class="evacuation-item__icon">🗼</span>
             <div class="evacuation-item__body">
-              <strong>純平タワー（避難タワー）</strong>
-              <span>市場近くの防災タワー。すぐ登れます。</span>
+              <strong>${t('純平タワー（避難タワー）')}</strong>
+              <span>${t('市場近くの防災タワー。すぐ登れます。')}</span>
             </div>
-            <a class="evacuation-item__map" href="https://maps.app.goo.gl/fu8v87739dH3YpoK9" target="_blank" rel="noopener">地図</a>
+            <a class="evacuation-item__map" href="https://maps.app.goo.gl/fu8v87739dH3YpoK9" target="_blank" rel="noopener">${t('地図')}</a>
           </li>
           <li class="evacuation-item">
             <span class="evacuation-item__icon">🗼</span>
             <div class="evacuation-item__body">
-              <strong>八千代タワー（避難タワー）</strong>
-              <span>もう一つの防災タワー。</span>
+              <strong>${t('八千代タワー（避難タワー）')}</strong>
+              <span>${t('もう一つの防災タワー。')}</span>
             </div>
-            <a class="evacuation-item__map" href="https://maps.app.goo.gl/Lrp8y635wbLYcwra9" target="_blank" rel="noopener">地図</a>
+            <a class="evacuation-item__map" href="https://maps.app.goo.gl/Lrp8y635wbLYcwra9" target="_blank" rel="noopener">${t('地図')}</a>
           </li>
           <li class="evacuation-item">
             <span class="evacuation-item__icon">🏫</span>
             <div class="evacuation-item__body">
-              <strong>久礼小学校</strong>
-              <span>高台にある避難場所。</span>
+              <strong>${t('久礼小学校')}</strong>
+              <span>${t('高台にある避難場所。')}</span>
             </div>
-            <a class="evacuation-item__map" href="https://maps.app.goo.gl/eU6YH7uDq2HuMZ6E6" target="_blank" rel="noopener">地図</a>
+            <a class="evacuation-item__map" href="https://maps.app.goo.gl/eU6YH7uDq2HuMZ6E6" target="_blank" rel="noopener">${t('地図')}</a>
           </li>
           <li class="evacuation-item">
             <span class="evacuation-item__icon">🏛️</span>
             <div class="evacuation-item__body">
-              <strong>中土佐町民交流会館</strong>
-              <span>海抜約5〜6m。RC造2階建ての指定避難所。津波時は2階以上へ。</span>
+              <strong>${t('中土佐町民交流会館')}</strong>
+              <span>${t('海抜約5〜6m。RC造2階建ての指定避難所。津波時は2階以上へ。')}</span>
             </div>
-            <a class="evacuation-item__map" href="https://maps.app.goo.gl/EvAHWMeksnKiWUDh8" target="_blank" rel="noopener">地図</a>
+            <a class="evacuation-item__map" href="https://maps.app.goo.gl/EvAHWMeksnKiWUDh8" target="_blank" rel="noopener">${t('地図')}</a>
           </li>
         </ul>
       </section>
@@ -2498,7 +2517,9 @@ function pageFor(route) {
       '防災タワー紹介',
       '海のまちを楽しむために、観光中にも知っておきたい防災の視点をまとめました。',
       towerGuides,
-      evacuationCard + infoCard('災害時のお願い', '地震を感じたら海の様子を見に行かず、現地表示・防災無線・自治体の公式案内に従ってください。', 'safety'),
+      evacuationCard +
+        infoCard('災害時のお願い', '地震を感じたら海の様子を見に行かず、現地表示・防災無線・自治体の公式案内に従ってください。', 'safety') +
+        translationNote('機械的な補助翻訳を含みます。緊急時は、現地の表示・防災無線・公式案内を最優先してください。'),
       'shinko-badge',
     );
   }
@@ -2510,9 +2531,9 @@ function appHeader(route) {
     <header class="app-header">
       <div class="app-header__mark" aria-hidden="true">鰹</div>
       <div>
-        <p>高知県中土佐町 久礼</p>
-        <h1>カツオ待ち時間ガイド</h1>
-        <span>${routeMeta[route].subtitle}</span>
+        <p>${t('高知県中土佐町 久礼')}</p>
+        <h1>${t('カツオ待ち時間ガイド')}</h1>
+        <span>${t(routeMeta[route].subtitle)}</span>
       </div>
       ${mascot('shinko', 'app-header__mascot')}
     </header>
@@ -2527,7 +2548,7 @@ function bottomNav(currentRoute) {
           (route) => `
             <button class="bottom-nav__item" data-route="${route}" type="button" ${currentRoute === route ? 'aria-current="page"' : ''}>
               <span aria-hidden="true">${routeMeta[route].icon}</span>
-              <strong>${routeMeta[route].label}</strong>
+              <strong>${t(routeMeta[route].label)}</strong>
             </button>
           `,
         )
@@ -2542,6 +2563,7 @@ function render() {
     <div class="app-shell">
       <div class="phone-frame">
         ${appHeader(route)}
+        ${langSwitch()}
         <main class="page-container">${pageFor(route)}</main>
         ${bottomNav(route)}
       </div>
@@ -2550,6 +2572,13 @@ function render() {
 
   document.querySelectorAll('[data-route]').forEach((element) => {
     element.addEventListener('click', () => navigate(element.dataset.route));
+  });
+
+  document.querySelectorAll('[data-lang]').forEach((element) => {
+    element.addEventListener('click', () => {
+      setLang(element.dataset.lang);
+      render();
+    });
   });
 
   setupSurveyInteractions();

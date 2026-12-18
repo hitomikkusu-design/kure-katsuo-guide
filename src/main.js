@@ -1,4 +1,6 @@
 import { LANGS, getLang, setLang, t, trArticle } from './i18n.js';
+
+const JA_ONLY_ROUTES = ['survey', 'rental', 'reserve', 'confirm', 'beauty'];
 const navRoutes = ['home', 'wait', 'survey', 'katsuo', 'market', 'tower', 'rental'];
 const routes = [...navRoutes, 'reserve', 'confirm', 'beauty'];
 
@@ -586,7 +588,7 @@ function mascotFooter() {
         <img class="mascot mf-girl" src="${mascotSrc('machiko')}" alt="大正町子さん" decoding="async" draggable="false" />
         <img class="mascot mf-fish" src="${mascotSrc('shinko')}" alt="メジカのシンコ君" decoding="async" draggable="false" />
       </div>
-      <p class="mascot-footer__caption">大正町子さん と メジカのシンコ君 がご案内しました 🐟</p>
+      <p class="mascot-footer__caption">${t('大正町子さん と メジカのシンコ君 がご案内しました 🐟')}</p>
     </div>
   `;
 }
@@ -609,12 +611,12 @@ function waitCard(option) {
   return `
     <article class="wait-card">
       <div>
-        <span class="wait-card__minutes">${option.minutes}</span>
-        <h3>${option.title}</h3>
-        <p>${option.description}</p>
+        <span class="wait-card__minutes">${t(option.minutes)}</span>
+        <h3>${t(option.title)}</h3>
+        <p>${t(option.description)}</p>
       </div>
       <div class="wait-card__actions">
-        ${option.actions.map((action) => button(action.label, action.route, 'secondary')).join('')}
+        ${option.actions.map((action) => button(t(action.label), action.route, 'secondary')).join('')}
       </div>
     </article>
   `;
@@ -647,15 +649,15 @@ function appQrCard(placement = 'page') {
       <div class="app-qr-card__body">
         <div>
           <p class="app-qr-card__eyebrow">KURE KATSUO GUIDE QR</p>
-          <h3 id="app-qr-card-title">このアプリを開くQRコード</h3>
-          <p>このQRはアプリの公開URLを開きます。アプリの中身を更新してもURLが同じなら、印刷済みのQRコードはそのまま使えます。</p>
+          <h3 id="app-qr-card-title">${t('このアプリを開くQRコード')}</h3>
+          <p>${t('このQRはアプリの公開URLを開きます。アプリの中身を更新してもURLが同じなら、印刷済みのQRコードはそのまま使えます。')}</p>
           <p class="app-qr-card__url">${APP_URL}</p>
         </div>
         <img class="app-qr-card__qr" src="${APP_QR_SRC}" alt="鰹の国、久礼。を開くQRコード" width="148" height="148" loading="lazy" />
       </div>
       <div class="app-qr-card__actions">
-        <a class="button button--app" href="${APP_URL}" target="_blank" rel="noopener noreferrer">アプリを開く</a>
-        <a class="button button--substack" href="${SUBSTACK_URL}" target="_blank" rel="noopener noreferrer">Substackを開く</a>
+        <a class="button button--app" href="${APP_URL}" target="_blank" rel="noopener noreferrer">${t('アプリを開く')}</a>
+        <a class="button button--substack" href="${SUBSTACK_URL}" target="_blank" rel="noopener noreferrer">${t('Substackを開く')}</a>
       </div>
     </section>
   `;
@@ -665,10 +667,10 @@ function substackLinkCard(placement = 'page') {
   return `
     <section class="substack-link-card substack-link-card--${placement}" aria-labelledby="substack-link-title" data-pr3-feature="substack-link">
       <p class="substack-link-card__eyebrow">TAISHOMACHI SUBSTACK</p>
-      <h3 id="substack-link-title">大正町市場のSubstackはこちら</h3>
-      <p>大正町市場・久礼の発信は、表示中のURLまたは下のボタンからSubstackで開けます。</p>
+      <h3 id="substack-link-title">${t('大正町市場のSubstackはこちら')}</h3>
+      <p>${t('大正町市場・久礼の発信は、表示中のURLまたは下のボタンからSubstackで開けます。')}</p>
       <p class="substack-link-card__url" aria-label="Substack URL">${SUBSTACK_URL}</p>
-      <a class="button button--substack" href="${SUBSTACK_URL}" target="_blank" rel="noopener noreferrer">Substackを開く</a>
+      <a class="button button--substack" href="${SUBSTACK_URL}" target="_blank" rel="noopener noreferrer">${t('Substackを開く')}</a>
     </section>
   `;
 }
@@ -716,20 +718,23 @@ function audioEmbed(guide) {
 function audioGuideCard(route, placement = 'page') {
   const guide = audioGuides[route];
   const playable = hasAudioSource(guide);
+  // 外国語表示では、まだ再生できない準備中のカードは出さない（開発向けの文言のため）
+  if (getLang() !== 'ja' && !playable) return '';
 
   return `
     <section class="audio-guide audio-guide--${placement}" aria-labelledby="${guide.id}-title">
       <div class="audio-guide__header">
         <span class="audio-guide__icon" aria-hidden="true">▶︎</span>
         <div>
-          <p class="audio-guide__eyebrow">${playable ? '音声ガイド' : '将来の重要機能：音声ガイド'}</p>
+          <p class="audio-guide__eyebrow">${playable ? t('音声ガイド') : '将来の重要機能：音声ガイド'}</p>
           <h3 id="${guide.id}-title">${guide.title}</h3>
         </div>
       </div>
       <p>${guide.description}</p>
       <div class="audio-guide__meta">
-        <span>${guide.duration}</span>
-        <span>${guide.status}</span>
+        <span>${t(guide.duration)}</span>
+        <span>${t(guide.status)}</span>
+        ${getLang() !== 'ja' && playable ? `<span>${t('🎧 音声は日本語です')}</span>` : ''}
       </div>
       ${
         playable
@@ -2339,17 +2344,18 @@ function homePage() {
   return `
     <div class="stack">
       <section class="hero hero--with-mascot">
-        <p class="hero__eyebrow">スマホ専用PWA</p>
-        <h2>待っている時間も、久礼を楽しむ時間に。</h2>
-        <p>カツオを待つあいだに、久礼のこと、大正町市場のこと、海のまちの防災のことを少しだけ知ってみませんか。</p>
+        <p class="hero__eyebrow">${t('スマホ専用PWA')}</p>
+        <h2>${t('待っている時間も、久礼を楽しむ時間に。')}</h2>
+        <p>${t('カツオを待つあいだに、久礼のこと、大正町市場のこと、海のまちの防災のことを少しだけ知ってみませんか。')}</p>
         <div class="hero__actions">
-          ${button('待ち時間を選ぶ', 'wait')}
-          ${button('豆知識を読む', 'katsuo', 'ghost')}
-          ${button('旅の声を投稿する', 'survey', 'secondary')}
+          ${button(t('待ち時間を選ぶ'), 'wait')}
+          ${button(t('豆知識を読む'), 'katsuo', 'ghost')}
+          ${getLang() === 'ja' ? button('旅の声を投稿する', 'survey', 'secondary') : ''}
         </div>
         ${heroMascot('machiko', 'hero__mascot--point')}
       </section>
 
+      ${getLang() === 'ja' ? `
       <button class="survey-game-banner" data-route="survey" type="button">
         <span class="survey-game-banner__icon">🎮</span>
         <div class="survey-game-banner__body">
@@ -2377,20 +2383,26 @@ function homePage() {
         <span class="survey-game-banner__arrow">›</span>
       </button>
 
+      ` : ''}
+
       ${sectionTitle('WAIT TIME', '待ち時間から選ぶ', '今の待ち時間に近いカードを選んでください。')}
       <div class="wait-grid compact">${waitGuides.slice(0, 2).map(waitCard).join('')}</div>
-      ${button('すべての待ち時間を見る', 'wait', 'secondary')}
+      ${button(t('すべての待ち時間を見る'), 'wait', 'secondary')}
 
-      <div class="quick-menu" aria-label="ガイドメニュー">
-        <button data-route="reserve" type="button"><span>📅</span>2階研修室の予約</button>
+      <div class="quick-menu" aria-label="${t('ガイドメニュー')}">
+        ${
+          getLang() === 'ja'
+            ? `<button data-route="reserve" type="button"><span>📅</span>2階研修室の予約</button>
         <button data-route="confirm" type="button"><span>🔎</span>予約の確認・取消</button>
         <button data-route="survey" type="button"><span>🎮</span>旅の声アンケート</button>
-        <button data-route="beauty" type="button"><span>🌿</span>商品アンケート</button>
-        <button data-route="katsuo" type="button"><span>🐟</span>カツオ豆知識</button>
-        <button data-route="market" type="button"><span>🏮</span>大正町市場紹介</button>
-        <button data-route="tower" type="button"><span>🌊</span>防災タワー紹介</button>
-        <button data-route="rental" type="button"><span>♿</span>車いす貸し出し予約</button>
-        <a class="quick-menu__link" href="tower-warrior.html"><span>🕹️</span>Tower Warrior</a>
+        <button data-route="beauty" type="button"><span>🌿</span>商品アンケート</button>`
+            : ''
+        }
+        <button data-route="katsuo" type="button"><span>🐟</span>${t('カツオ豆知識')}</button>
+        <button data-route="market" type="button"><span>🏮</span>${t('大正町市場紹介')}</button>
+        <button data-route="tower" type="button"><span>🌊</span>${t('防災タワー紹介')}</button>
+        <button data-route="rental" type="button"><span>♿</span>${t('車いす貸し出し予約')}${getLang() === 'ja' ? '' : t('（日本語のみ）')}</button>
+        <a class="quick-menu__link" href="tower-warrior.html"><span>🕹️</span>Tower Warrior${getLang() === 'ja' ? '' : t('（日本語のみ）')}</a>
       </div>
 
       ${audioGuideCard('home', 'home')}
@@ -2454,8 +2466,7 @@ function pageFor(route) {
       '久礼のカツオ豆知識',
       '食べる前に1分で読める、カツオと久礼の小さな話です。',
       katsuoFacts,
-      infoCard('食べる時の楽しみ方', '香り、食感、薬味、季節感に注目すると、同じ一皿でもより豊かに味わえます。', 'sun') +
-        translationNote('※翻訳があるのは、お地蔵さんと市場の名前の由来の話です。その他の記事は日本語のみです。'),
+      infoCard('食べる時の楽しみ方', '香り、食感、薬味、季節感に注目すると、同じ一皿でもより豊かに味わえます。', 'sun'),
       'shinko-badge',
     );
   }
@@ -2564,7 +2575,7 @@ function render() {
       <div class="phone-frame">
         ${appHeader(route)}
         ${langSwitch()}
-        <main class="page-container">${pageFor(route)}</main>
+        <main class="page-container">${JA_ONLY_ROUTES.includes(route) ? translationNote('※このページは日本語のみです。') : ''}${pageFor(route)}</main>
         ${bottomNav(route)}
       </div>
     </div>

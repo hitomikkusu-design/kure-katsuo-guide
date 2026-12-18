@@ -2,6 +2,8 @@
 // 対象：お地蔵さん・市場の由来のエピソード、防災ページ、画面の枠（ナビ・見出し）。
 // 未翻訳の文言は日本語のまま表示される（t() は未登録なら元の文字列を返す）。
 
+import { STR_MORE, ARTICLES_MORE } from './i18n-more.js';
+
 export const LANGS = [
   { code: 'ja', label: '日本語', short: 'JA' },
   { code: 'en', label: 'English', short: 'EN' },
@@ -219,6 +221,9 @@ const ARTICLES = {
     },
   },
 };
+
+Object.assign(STR, STR_MORE);
+Object.assign(ARTICLES, ARTICLES_MORE);
 
 export function t(ja) {
   if (current === 'ja') return ja;

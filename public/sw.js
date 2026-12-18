@@ -8,7 +8,7 @@ const CACHE_NAME = 'kure-katsuo-guide-v19';
 // v18: マスコット（大正町子さん・メジカのシンコ君）を追加。
 // v19: マスコット画像を main.js に data URI で同梱し、別リクエスト依存をなくした
 //      （端末側で画像だけ読み込めず壊れて見える問題の対策）。
-const APP_SHELL = ['./', 'index.html', 'tower-warrior.html', 'src/main.js', 'src/i18n.js', 'src/styles/global.css', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'qr-kure-katsuo-guide.svg'];
+const APP_SHELL = ['./', 'index.html', 'tower-warrior.html', 'src/main.js', 'src/i18n.js', 'src/i18n-more.js', 'src/styles/global.css', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'qr-kure-katsuo-guide.svg'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)));

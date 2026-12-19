@@ -31,9 +31,9 @@ const audioGuides = {
   },
   homeUmehara: {
     id: 'audio-home-umehara',
-    title: '月音香トークラジオ ゲスト：梅原真さん',
+    title: '月音香トークラジオ 第3回 ゲスト：梅原真さん',
     duration: 'トークラジオ',
-    description: '月音香トークラジオ。ゲストに梅原真さんをお迎えしてお届けします。',
+    description: '月音香トークラジオの第3回。ゲストに梅原真さんをお迎えしてお届けします。',
     status: '公開中',
     sources: {
       mp3: 'audio/tsukineka-talk-umehara.mp3',
@@ -43,9 +43,9 @@ const audioGuides = {
   },
   homeKiyooka: {
     id: 'audio-home-kiyooka',
-    title: '月音香トークラジオ ゲスト：どくれもん清岡夫妻',
+    title: '月音香トークラジオ 第2回 ゲスト：どくれもん清岡夫妻',
     duration: 'トークラジオ',
-    description: '月音香トークラジオ。ゲストにどくれもんの清岡夫妻をお迎えしてお届けします。',
+    description: '月音香トークラジオの第2回。ゲストにどくれもんの清岡夫妻をお迎えしてお届けします。',
     status: '公開中',
     sources: {
       mp3: 'audio/tsukineka-talk-dokuremon-kiyooka.mp3',
@@ -2418,8 +2418,8 @@ function homePage() {
       </div>
 
       ${audioGuideCard('home', 'home')}
-      ${audioGuideCard('homeUmehara', 'home')}
       ${audioGuideCard('homeKiyooka', 'home')}
+      ${audioGuideCard('homeUmehara', 'home')}
       ${appQrCard('home')}
       ${substackLinkCard('home')}
       ${infoCard('オフラインでも開ける準備', '一度読み込むと、基本情報は通信が不安定な場所でも見返しやすいPWAとして動作します。', 'sun')}

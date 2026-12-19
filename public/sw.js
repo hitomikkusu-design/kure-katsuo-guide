@@ -1,4 +1,5 @@
-const CACHE_NAME = 'kure-katsuo-guide-v19';
+const CACHE_NAME = 'kure-katsuo-guide-v20';
+// v20: ラジオ音声（mp3）をService Worker経由にしない（大容量・Range対応のため）。
 // v13: アプリ本体をネットワーク優先に変更（古いキャッシュで壊れて見える問題の対策）。
 // v14: ホーム画面追加用にPNGアイコン（apple-touch-icon等）を追加。
 // v15: アイコンを大正町市場の看板写真に差し替え。
@@ -30,6 +31,8 @@ self.addEventListener('fetch', (event) => {
   // 会議室予約の空き状況などApps Scriptへの問い合わせは、常に最新を取りたいので
   // キャッシュせずネットワーク優先にする。
   const url = new URL(event.request.url);
+  // ラジオ音声（mp3）は大きく、部分取得（Range）もあるため、Service Workerを通さない。
+  if (event.request.destination === 'audio' || url.pathname.endsWith('.mp3')) return;
   if (url.hostname.endsWith('script.google.com') || url.hostname.endsWith('script.googleusercontent.com')) {
     event.respondWith(fetch(new Request(event.request, { cache: 'no-store' })).catch(() => caches.match('./')));
     return;

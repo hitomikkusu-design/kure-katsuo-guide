@@ -29,6 +29,30 @@ const audioGuides = {
       substack: '',
     },
   },
+  homeUmehara: {
+    id: 'audio-home-umehara',
+    title: '月音香トークラジオ ゲスト：梅原真さん',
+    duration: 'トークラジオ',
+    description: '月音香トークラジオ。ゲストに梅原真さんをお迎えしてお届けします。',
+    status: '公開中',
+    sources: {
+      mp3: 'audio/tsukineka-talk-umehara.mp3',
+      spotify: '',
+      substack: '',
+    },
+  },
+  homeKiyooka: {
+    id: 'audio-home-kiyooka',
+    title: '月音香トークラジオ ゲスト：どくれもん清岡夫妻',
+    duration: 'トークラジオ',
+    description: '月音香トークラジオ。ゲストにどくれもんの清岡夫妻をお迎えしてお届けします。',
+    status: '公開中',
+    sources: {
+      mp3: 'audio/tsukineka-talk-dokuremon-kiyooka.mp3',
+      spotify: '',
+      substack: '',
+    },
+  },
   wait: {
     id: 'audio-wait-plan',
     title: '待ち時間別おすすめ案内',
@@ -2394,6 +2418,8 @@ function homePage() {
       </div>
 
       ${audioGuideCard('home', 'home')}
+      ${audioGuideCard('homeUmehara', 'home')}
+      ${audioGuideCard('homeKiyooka', 'home')}
       ${appQrCard('home')}
       ${substackLinkCard('home')}
       ${infoCard('オフラインでも開ける準備', '一度読み込むと、基本情報は通信が不安定な場所でも見返しやすいPWAとして動作します。', 'sun')}

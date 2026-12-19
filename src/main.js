@@ -679,7 +679,6 @@ function appQrCard(placement = 'page') {
       </div>
       <div class="app-qr-card__actions">
         <a class="button button--app" href="${APP_URL}" target="_blank" rel="noopener noreferrer">アプリを開く</a>
-        <a class="button button--substack" href="${SUBSTACK_URL}" target="_blank" rel="noopener noreferrer">Substackを開く</a>
       </div>
     </section>
   `;
